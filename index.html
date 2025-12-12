@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Calculadora de Promedio de Notas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+      rel="stylesheet"
+    />
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#137fec",
+              "background-light": "#f6f7f8",
+              "background-dark": "#101922",
+              success: "#2ECC71",
+            },
+            fontFamily: {
+              display: ["Lexend", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+      }
+    </style>
+  </head>
+
+  <body class="font-display bg-background-light dark:bg-background-dark">
+    <div
+      class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden"
+    >
+      <div class="layout-container flex h-full grow flex-col">
+        <main
+          class="px-4 sm:px-10 md:px-20 lg:px-40 flex flex-1 justify-center py-8"
+        >
+          <div
+            class="layout-content-container flex flex-col w-full max-w-7xl flex-1 gap-8"
+          >
+            <div class="flex flex-wrap justify-between gap-3 p-4">
+              <p
+                class="text-slate-900 dark:text-slate-50 text-4xl font-black leading-tight tracking-[-0.033em] min-w-72"
+              >
+                Gestión de Notas
+              </p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+              <div class="lg:col-span-3 flex flex-col gap-8">
+                <div
+                  class="flex flex-col gap-8 bg-white dark:bg-slate-900/50 p-6 sm:p-8 rounded-xl shadow-sm"
+                >
+                  <div class="flex max-w-full flex-wrap items-end gap-4">
+                    <label class="flex flex-col min-w-40 flex-1">
+                      <p
+                        class="text-slate-900 dark:text-slate-50 text-base font-medium leading-normal pb-2"
+                      >
+                        Nombre del Curso
+                      </p>
+                      <input
+                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark focus:border-primary h-14 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-[15px] text-base font-normal leading-normal"
+                        placeholder="Ej: Desarrollo de Aplicaciones Móviles 2"
+                        value=""
+                      />
+                    </label>
+                  </div>
+                  <div class="px-0 @container">
+                    <div
+                      class="flex overflow-hidden rounded-lg border border-slate-300 dark:border-slate-700 bg-background-light dark:bg-background-dark"
+                    >
+                      <table class="flex-1">
+                        <thead class="bg-slate-100 dark:bg-slate-800">
+                          <tr
+                            class="border-b border-b-slate-300 dark:border-b-slate-700"
+                          >
+                            <th
+                              class="px-4 py-3 text-left text-slate-900 dark:text-slate-50 w-1/3 text-sm font-medium leading-normal"
+                            >
+                              Porcentaje
+                            </th>
+                            <th
+                              class="px-4 py-3 text-left text-slate-900 dark:text-slate-50 w-1/3 text-sm font-medium leading-normal"
+                            >
+                              Nota
+                            </th>
+                            <th
+                              class="px-4 py-3 text-left text-slate-900 dark:text-slate-50 w-1/3 text-sm font-medium leading-normal"
+                            >
+                              Resultado
+                            </th>
+                          </tr>
+                        </thead>
+                        <tbody
+                          class="divide-y divide-slate-300 dark:divide-slate-700"
+                        >
+                          <tr>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 25"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 8.5"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-500 dark:text-slate-400 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="-"
+                                readonly=""
+                                type="text"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 25"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 9.0"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-500 dark:text-slate-400 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="-"
+                                readonly=""
+                                type="text"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 30"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 7.8"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-500 dark:text-slate-400 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="-"
+                                readonly=""
+                                type="text"
+                              />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 20"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-slate-50 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-white dark:bg-background-dark focus:border-primary h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="Ej: 9.5"
+                                type="number"
+                              />
+                            </td>
+                            <td class="h-[72px] px-4 py-2 w-1/3">
+                              <input
+                                class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-500 dark:text-slate-400 focus:outline-0 focus:ring-0 border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 h-12 placeholder:text-slate-400 dark:placeholder:text-slate-500 p-3 text-sm font-normal leading-normal"
+                                placeholder="-"
+                                readonly=""
+                                type="text"
+                              />
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  <div
+                    class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-lg bg-slate-100 dark:bg-slate-800/50"
+                  >
+                    <p
+                      class="text-slate-900 dark:text-slate-50 text-lg font-medium"
+                    >
+                      Promedio Final:
+                    </p>
+                    <p
+                      class="text-slate-900 dark:text-slate-50 text-3xl font-bold tracking-[-0.03em]"
+                    >
+                      8.62
+                    </p>
+                  </div>
+                  <div
+                    class="flex flex-wrap-reverse sm:flex-nowrap items-center justify-end gap-4"
+                  >
+                    <button
+                      class="flex w-full sm:w-auto min-w-[84px] cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-lg h-12 px-6 bg-transparent text-primary dark:text-primary border-2 border-primary text-base font-bold leading-normal tracking-[0.015em]"
+                    >
+                      <span class="material-symbols-outlined">save</span>
+                      <span class="truncate">Guardar Cálculo</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="lg:col-span-2 flex flex-col gap-6 bg-white dark:bg-slate-900/50 p-6 sm:p-8 rounded-xl shadow-sm h-fit"
+              >
+                <h3
+                  class="text-slate-900 dark:text-slate-50 text-2xl font-bold leading-tight tracking-[-0.015em]"
+                >
+                  Lista de Cálculos Guardados
+                </h3>
+                <div class="flex flex-col gap-4"></div>
+                <div
+                  id="pagination"
+                  class="flex justify-center gap-2 mt-4"
+                ></div>
+              </div>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const nameInput = document.querySelector(
+          "div.flex.max-w-full.flex-wrap input"
+        );
+        const rows = [...document.querySelectorAll("tbody tr")];
+        const finalAverageEl = document.querySelector(".text-3xl.font-bold");
+        const saveBtn = document.querySelector(
+          "button span.material-symbols-outlined"
+        ).parentElement;
+        const saveBtnIcon = saveBtn.querySelector(
+          "span.material-symbols-outlined"
+        );
+        const saveBtnText = saveBtn.querySelector("span:nth-child(2)");
+        const savedListContainer = document.querySelector(
+          ".lg\\:col-span-2 .flex.flex-col.gap-4"
+        );
+        const paginationContainer = document.getElementById("pagination");
+
+        let editingIndex = null;
+        const ITEMS_PER_PAGE = 4;
+        let currentPage = 1;
+
+        savedListContainer.innerHTML = "";
+
+        /* ---------------------------------------------------
+     CÁLCULO DE FILAS
+  --------------------------------------------------- */
+        function calculateRow(row) {
+          const inputs = row.querySelectorAll("input");
+          const p = parseFloat(inputs[0].value) || 0;
+          const g = parseFloat(inputs[1].value) || 0;
+          const r = (p / 100) * g;
+          inputs[2].value = r ? r.toFixed(2) : "-";
+          return r || 0;
+        }
+
+        /* ---------------------------------------------------
+     CÁLCULO TOTAL + COLORES
+  --------------------------------------------------- */
+        function calculateAll() {
+          const total = rows.reduce((sum, row) => sum + calculateRow(row), 0);
+          const avg = total.toFixed(2);
+
+          finalAverageEl.textContent = avg;
+
+          const parentBox = finalAverageEl.parentElement;
+          const finalLabelEl = finalAverageEl.previousElementSibling;
+
+          parentBox.classList.remove("bg-red-200", "bg-green-200");
+          finalAverageEl.classList.remove("text-red-600", "text-green-600");
+          finalLabelEl.classList.remove("text-red-600", "text-green-600");
+
+          if (total >= 13) {
+            parentBox.classList.add("bg-green-200");
+            finalAverageEl.classList.add("text-green-600");
+            finalLabelEl.classList.add("text-green-600");
+          } else {
+            parentBox.classList.add("bg-red-200");
+            finalAverageEl.classList.add("text-red-600");
+            finalLabelEl.classList.add("text-red-600");
+          }
+
+          return total;
+        }
+
+        /* ---------------------------------------------------
+     OBTENER DATOS
+  --------------------------------------------------- */
+        function getFormData() {
+          return {
+            name: nameInput.value.trim() || "Sin título",
+            date: new Date().toISOString(),
+            rows: rows.map((row) => {
+              const inputs = row.querySelectorAll("input");
+              return {
+                percentage: inputs[0].value,
+                grade: inputs[1].value,
+                result: inputs[2].value,
+              };
+            }),
+            average: finalAverageEl.textContent,
+          };
+        }
+
+        /* ---------------------------------------------------
+     PAGINACIÓN
+  --------------------------------------------------- */
+        function renderPagination(totalItems) {
+          const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
+          paginationContainer.innerHTML = "";
+
+          if (totalPages <= 1) return;
+
+          const prevBtn = document.createElement("button");
+          prevBtn.textContent = "Anterior";
+          prevBtn.className = "px-3 py-1 border rounded-lg text-sm";
+          prevBtn.disabled = currentPage === 1;
+          prevBtn.onclick = () => {
+            currentPage--;
+            loadFromLocalStorage();
+          };
+          paginationContainer.appendChild(prevBtn);
+
+          for (let i = 1; i <= totalPages; i++) {
+            const btn = document.createElement("button");
+            btn.textContent = i;
+            btn.className = `px-3 py-1 border rounded-lg text-sm ${
+              currentPage === i ? "bg-slate-300 dark:bg-slate-700" : ""
+            }`;
+            btn.onclick = () => {
+              currentPage = i;
+              loadFromLocalStorage();
+            };
+            paginationContainer.appendChild(btn);
+          }
+
+          const nextBtn = document.createElement("button");
+          nextBtn.textContent = "Siguiente";
+          nextBtn.className = "px-3 py-1 border rounded-lg text-sm";
+          nextBtn.disabled = currentPage === totalPages;
+          nextBtn.onclick = () => {
+            currentPage++;
+            loadFromLocalStorage();
+          };
+          paginationContainer.appendChild(nextBtn);
+        }
+
+        /* ---------------------------------------------------
+     CARGAR LISTA DESDE LOCALSTORAGE
+  --------------------------------------------------- */
+        function loadFromLocalStorage() {
+          savedListContainer.innerHTML = "";
+          const list = JSON.parse(localStorage.getItem("calculations") || "[]");
+
+          if (list.length === 0) {
+            const emptyMsg = document.createElement("div");
+            emptyMsg.className =
+              "p-4 border border-slate-300 dark:border-slate-700 rounded-lg text-center text-slate-600 dark:text-slate-400";
+            emptyMsg.textContent = "Aún no tienes cálculos guardados.";
+            savedListContainer.appendChild(emptyMsg);
+            paginationContainer.innerHTML = "";
+            return;
+          }
+
+          renderPagination(list.length);
+
+          const start = (currentPage - 1) * ITEMS_PER_PAGE;
+          const end = start + ITEMS_PER_PAGE;
+          const itemsToShow = list.slice(start, end);
+
+          itemsToShow.forEach((item, index) => {
+            const realIndex = start + index;
+
+            const card = document.createElement("div");
+            card.className =
+              "flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-slate-200 dark:border-slate-800 rounded-lg";
+
+            const dateFormatted = new Date(item.date).toLocaleString();
+
+            card.innerHTML = `
+        <div class="flex flex-col gap-1">
+          <p class="font-bold text-slate-900 dark:text-slate-50">${item.name}</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Promedio Final: ${item.average}</p>
+          <p class="text-xs text-slate-400 dark:text-slate-500">${dateFormatted}</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button class="edit-btn flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700">
+            <span class="material-symbols-outlined text-base">edit</span>
+          </button>
+          <button class="delete-btn flex items-center justify-center rounded-lg h-9 w-9 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-red-500/10 dark:hover:bg-red-500/10 hover:text-red-500 dark:hover:text-red-400">
+            <span class="material-symbols-outlined text-base">delete</span>
+          </button>
+        </div>
+      `;
+
+            /* -------- EDITAR -------- */
+            card.querySelector(".edit-btn").onclick = () => {
+              editingIndex = realIndex;
+
+              saveBtnText.textContent = "Actualizar Cálculo";
+              saveBtnIcon.textContent = "edit";
+
+              nameInput.value = item.name;
+              item.rows.forEach((r, i) => {
+                const inputs = rows[i].querySelectorAll("input");
+                inputs[0].value = r.percentage;
+                inputs[1].value = r.grade;
+                inputs[2].value = r.result;
+              });
+
+              finalAverageEl.textContent = item.average;
+              calculateAll();
+            };
+
+            /* -------- ELIMINAR -------- */
+            card.querySelector(".delete-btn").onclick = () => {
+              if (!confirm("¿Deseas eliminar este cálculo?")) return;
+
+              const updated = list.filter((_, i) => i !== realIndex);
+              localStorage.setItem("calculations", JSON.stringify(updated));
+
+              if (start >= updated.length) currentPage--;
+              loadFromLocalStorage();
+            };
+
+            savedListContainer.appendChild(card);
+          });
+        }
+
+        /* ---------------------------------------------------
+     LIMPIAR FORMULARIO
+  --------------------------------------------------- */
+        function clearForm() {
+          nameInput.value = "";
+          rows.forEach((row) => {
+            const inputs = row.querySelectorAll("input");
+            inputs[0].value = "";
+            inputs[1].value = "";
+            inputs[2].value = "-";
+          });
+
+          finalAverageEl.textContent = "0.00";
+
+          editingIndex = null;
+          saveBtnText.textContent = "Guardar Cálculo";
+          saveBtnIcon.textContent = "save";
+
+          calculateAll();
+        }
+
+        /* ---------------------------------------------------
+     EVENTOS DE CÁLCULO
+  --------------------------------------------------- */
+        rows.forEach((row) => {
+          row.querySelectorAll("input").forEach((input) => {
+            if (!input.readOnly) input.addEventListener("input", calculateAll);
+          });
+        });
+
+        /* ---------------------------------------------------
+     GUARDAR / ACTUALIZAR
+  --------------------------------------------------- */
+        saveBtn.addEventListener("click", () => {
+          const data = getFormData();
+          let list = JSON.parse(localStorage.getItem("calculations") || "[]");
+
+          if (editingIndex !== null) {
+            list[editingIndex] = data;
+          } else {
+            list.push(data);
+          }
+
+          list.sort((a, b) => new Date(b.date) - new Date(a.date));
+          localStorage.setItem("calculations", JSON.stringify(list));
+
+          loadFromLocalStorage();
+          clearForm();
+        });
+
+        /* ---------------------------------------------------
+     INICIAL
+  --------------------------------------------------- */
+        calculateAll();
+        loadFromLocalStorage();
+      });
+    </script>
+  </body>
+</html>
